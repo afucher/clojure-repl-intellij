@@ -38,7 +38,11 @@
                      (str output-text "\n" input-text)
                      output-text)]
     (app-manager/invoke-later!
-     {:invoke-fn (fn [] (.setText repl-content final-text))})))
+     {:invoke-fn (fn []
+                   (.setText repl-content final-text)
+                   (when-let [editor ^EditorEx (.getEditor repl-content)]
+                     (.moveToOffset (.getCaretModel editor) (.getTextLength (.getDocument repl-content)))
+                     (.scrollToCaret (.getScrollingModel editor) ScrollType/MAKE_VISIBLE)))})))
 
 (defn ^:private set-output
   [^Project project output-text]
