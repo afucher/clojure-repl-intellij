@@ -20,7 +20,7 @@
     (when font-type (.setFontType attrs font-type))
     (TextAttributesKey/createTextAttributesKey ^String key attrs)))
 
-(defn text-attributes []
+(defonce text-attributes
   {:repl-window (attr :key "REPL_WINDOW"
                       :background (JBColor/background))
    :eval-inline-hint (attr :key "REPL_EVAL_INLINE_INLAY_HINT"
@@ -40,7 +40,7 @@
 (defn ^:private global-attribute-for ^TextAttributes [key]
   (.. (EditorColorsManager/getInstance)
       getGlobalScheme
-      (getAttributes (key (text-attributes)))))
+      (getAttributes (key text-attributes))))
 
 (defn test-result-pass ^TextAttributes [] (global-attribute-for :test-result--pass))
 (defn test-result-fail ^TextAttributes [] (global-attribute-for :test-result--fail))

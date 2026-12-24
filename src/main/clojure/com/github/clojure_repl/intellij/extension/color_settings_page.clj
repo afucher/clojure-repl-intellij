@@ -23,11 +23,11 @@
                                           string/capitalize)]
                      (assoc m k display-name)))
                  {}
-                 (keys (ui.color/text-attributes)))
+                 (keys ui.color/text-attributes))
          {:repl-window "REPL window"}))
 
 (defn -getAttributeDescriptors [_]
-  (->> (ui.color/text-attributes)
+  (->> ui.color/text-attributes
        (mapv #(AttributesDescriptor. ^String ((title-by-text-attribute) (first %)) ^TextAttributesKey (second %)))
        (into-array AttributesDescriptor)))
 
@@ -39,7 +39,7 @@
     (SyntaxHighlighterFactory/getSyntaxHighlighter language nil nil)))
 
 (defn -getAdditionalHighlightingTagToDescriptorMap [_]
-  (update-keys (ui.color/text-attributes) name))
+  (update-keys ui.color/text-attributes name))
 
 (defn -getDemoText [_]
   "
