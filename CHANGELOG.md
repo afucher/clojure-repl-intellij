@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- [fix: exception when switching to light theme caused by re-registering text attribute keys](https://github.com/afucher/clojure-repl-intellij/issues/168)
+
 ## 2.8.0
 
 - [enhancement: adding refresh namespaces action button to REPL window](https://github.com/afucher/clojure-repl-intellij/issues/148)
